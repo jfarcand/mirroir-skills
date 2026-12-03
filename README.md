@@ -176,6 +176,14 @@ Anything that sends, posts, saves or calls stops and waits for your yes.
 | Today's weather and forecast | [weather/check-forecast](skills/apps/weather/check-forecast.md) |
 | Post a story from your latest video | [instagram/story-from-latest-video](skills/apps/instagram/story-from-latest-video.md) |
 | Be my DJ: build a playlist and play it | [spotify/be-my-dj](skills/apps/spotify/be-my-dj.md) |
+| Catch up on WhatsApp | [whatsapp/catch-up](skills/apps/whatsapp/catch-up.md) |
+| Reply on WhatsApp | [whatsapp/reply](skills/apps/whatsapp/reply.md) |
+| LinkedIn digest: notifications and invitations | [linkedin/daily-digest](skills/apps/linkedin/daily-digest.md) |
+| TikTok inbox: followers, comments, messages | [tiktok/inbox-catch-up](skills/apps/tiktok/inbox-catch-up.md) |
+| What my Strava friends did yesterday | [strava/friends-yesterday](skills/apps/strava/friends-yesterday.md) |
+| Today's rings, steps and workouts | [fitness/today-summary](skills/apps/fitness/today-summary.md) |
+| Food delivery deals near me | [doordash/deals](skills/apps/doordash/deals.md) |
+| Car status: diagnostics, recalls, service | [mysubaru/vehicle-status](skills/apps/mysubaru/vehicle-status.md) |
 | Morning briefing: weather, agenda, mail | [workflows/morning-briefing](skills/workflows/morning-briefing.md) |
 | Tell me when someone leaves a place | [workflows/find-my-left-place](skills/workflows/find-my-left-place.md) |
 
