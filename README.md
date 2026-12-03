@@ -190,6 +190,7 @@ Both paths are scanned recursively by `list_skills`.
 | `skills/workflows/morning-briefing` | Read weather + calendar, compose and send a morning summary via iMessage |
 | `skills/workflows/commute-eta-notify` | Get ETA from Waze, send it to your boss via Messages |
 | `skills/workflows/standup-autoposter` | Read today's meetings from Calendar, post standup to Slack |
+| `skills/workflows/find-my-left-place` | Check a person's address in Find My, write a message when they leave a place |
 
 Workflows demonstrate **cross-app data extraction** — the AI reads dynamic content from one app and composes it into actions in another. This is something only an AI executor can do.
 
