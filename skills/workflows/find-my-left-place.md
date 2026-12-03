@@ -4,7 +4,7 @@ name: Find My Left Place
 app: Localiser, Messages
 ios_min: "17.0"
 locale: "fr_CA"
-tags: ["workflow", "cross-app", "localiser", "find-my", "messages", "monitoring"]
+tags: ["workflow", "cross-app", "localiser", "find-my", "messages", "monitoring", "assistant"]
 ---
 
 Tell someone when a person who shares their location with you in Localiser
