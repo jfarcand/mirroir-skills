@@ -180,6 +180,7 @@ Anything that sends, posts, saves or calls stops and waits for your yes.
 | Reply on WhatsApp | [whatsapp/reply](skills/apps/whatsapp/reply.md) |
 | LinkedIn digest: notifications and invitations | [linkedin/daily-digest](skills/apps/linkedin/daily-digest.md) |
 | TikTok inbox: followers, comments, messages | [tiktok/inbox-catch-up](skills/apps/tiktok/inbox-catch-up.md) |
+| TikTok feed: the next videos, summarized | [tiktok/feed-digest](skills/apps/tiktok/feed-digest.md) |
 | What my Strava friends did yesterday | [strava/friends-yesterday](skills/apps/strava/friends-yesterday.md) |
 | Today's rings, steps and workouts | [fitness/today-summary](skills/apps/fitness/today-summary.md) |
 | Food delivery deals near me | [doordash/deals](skills/apps/doordash/deals.md) |

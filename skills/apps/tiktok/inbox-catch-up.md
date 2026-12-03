@@ -23,8 +23,7 @@ What the screens do (measured in TikTok for iOS 26, English):
   opens, close it with the X at its top right without choosing.
 - Labels can switch between the app's languages while a screen loads: read
   the screen again if it looks half translated.
-- The video feeds (For You, Following) are not used: a swipe does not page
-  them reliably.
+- The video feeds are covered by tiktok/feed-digest.
 
 ## Steps
 
