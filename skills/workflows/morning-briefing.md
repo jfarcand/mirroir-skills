@@ -1,38 +1,45 @@
 ---
 version: 1
 name: Morning Briefing
-app: Weather, Calendar, Messages
+app: Weather, Calendar, Mail, Messages
 ios_min: "17.0"
 locale: "en_US"
-tags: ["workflow", "cross-app", "weather", "calendar", "messages", "productivity"]
+tags: ["workflow", "cross-app", "weather", "calendar", "mail", "messages", "assistant"]
 ---
 
-Check the weather, read today's schedule, and send a morning summary via iMessage. The AI reads live data from two apps and composes a natural-language briefing — something only an AI executor can do. No APIs, no integrations, just screen reading.
+Read the weather, today's schedule and the unread mail, and write a short
+briefing as a message to ${RECIPIENT}. The briefing is sent only after the
+user reads it and says yes.
+
+It chains three read-only skills: weather/check-forecast,
+calendar/check-today and mail/read-unread. Their notes on what each screen
+does apply here.
+
+> Note: --- Read: weather, calendar, mail ---
+> Note: --- Messages: write the briefing, stop before sending ---
 
 ## Steps
 
 1. Launch **Weather**
-2. Wait for "Weather" to appear
-3. Remember: Read the current temperature, conditions, and high/low for today.
-4. Screenshot: "weather_check"
-5. Press Home
-6. Launch **Calendar**
-7. Wait for "Calendar" to appear
-8. Tap "Today"
-9. Wait for "Today" to appear
-10. Remember: Read all event titles and times from today's calendar.
-11. Screenshot: "calendar_check"
-12. Press Home
-13. Launch **Messages**
-14. Wait for "Messages" to appear
-15. Tap "New Message"
-16. Wait for "To:" to appear
-17. Tap "To:"
+2. Wait for "H:" to appear
+3. Remember: Read the current temperature and conditions, and today's high and low.
+4. Press Home
+5. Launch **Calendar**
+6. Wait for "Today" to appear
+7. Tap "Today"
+8. Remember: Read today's events listed below the month grid, with their times.
+9. Press Home
+10. Launch **Mail**
+11. If "All Inboxes" is not visible, press back
+12. Remember: Read the sender and subject of each unread message (blue dot) from today.
+13. Press Home
+14. Launch **Messages**
+15. If "Search" is not visible, leave the open screen: close a "New Message" sheet with the X at its top right, or press back from a conversation
+16. Tap the compose icon at the bottom right, beside "Search"
+17. Wait for "New Message" to appear
 18. Type "${RECIPIENT}"
-19. Wait for "${RECIPIENT}" to appear
-20. Tap "${RECIPIENT}"
-21. Wait for "iMessage" to appear
-22. Tap "iMessage"
-23. Type "Morning briefing: {weather}. Today's schedule: {meetings}"
-24. Press **Return**
-25. Screenshot: "briefing_sent"
+19. Remember: Tap the suggestion for ${RECIPIENT} below the "To:" field.
+20. Tap the message field at the bottom of the screen
+21. Type "Morning: {weather}. Today: {events}. Unread mail: {mail}"
+22. Screenshot: "briefing_ready"
+23. Remember: Show the user the briefing. Press Return only after they say yes; it sends at once.

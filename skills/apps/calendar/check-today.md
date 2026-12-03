@@ -4,16 +4,21 @@ name: Read Today's Schedule
 app: Calendar
 ios_min: "17.0"
 locale: "en_US"
-tags: ["calendar", "read-only", "remember"]
+tags: ["calendar", "read-only", "remember", "assistant"]
 ---
 
-Open Calendar, view today's events, and extract meeting details. Uses remember to read event titles and times from the screen — the AI interprets dynamic calendar content, not fixed coordinates.
+Read the events of today, or of another day this month, from the iOS
+Calendar. Nothing is changed.
+
+What the screens do (measured on iOS 26, English): Calendar opens on a month
+grid with the selected day's events listed below it; "Today" is at the bottom
+left. Tapping a day number in the grid lists that day's events.
 
 ## Steps
 
 1. Launch **Calendar**
-2. Wait for "Calendar" to appear
+2. Wait for "Today" to appear
 3. Tap "Today"
-4. Wait for "Today" to appear
-5. Remember: Read all visible event titles and their times from today's calendar view.
-6. Screenshot: "todays_schedule"
+4. If "${DAY:-}" is not empty, tap the day number "${DAY:-}" in the month grid
+5. Remember: Read every event listed below the month grid: its title and its start and end times. Say so when the day has none.
+6. Screenshot: "schedule"

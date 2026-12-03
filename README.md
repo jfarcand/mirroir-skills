@@ -153,18 +153,41 @@ Both paths are scanned recursively by `list_skills`.
 
 ## Available Skills
 
+### Personal assistant
+
+What an agent can do for you on your own iPhone, through the apps already
+signed in on it. Each skill was walked on a real iPhone (iOS 26, English).
+Anything that sends, posts, saves or calls stops and waits for your yes.
+
+| Ask your agent to… | Skill |
+|---|---|
+| Read today's schedule | [calendar/check-today](skills/apps/calendar/check-today.md) |
+| Create a calendar event | [calendar/create-event](skills/apps/calendar/create-event.md) |
+| Add a reminder | [reminders/add-reminder](skills/apps/reminders/add-reminder.md) |
+| List today's reminders | [reminders/list-today](skills/apps/reminders/list-today.md) |
+| Summarize unread mail | [mail/read-unread](skills/apps/mail/read-unread.md) |
+| Reply to an email | [mail/reply](skills/apps/mail/reply.md) |
+| Find mail from a sender | [mail/search-sender](skills/apps/mail/search-sender.md) |
+| Summarize unread texts | [messages/read-unread](skills/apps/messages/read-unread.md) |
+| Reply to a conversation | [messages/reply](skills/apps/messages/reply.md) |
+| List missed calls, call one back | [phone/missed-calls](skills/apps/phone/missed-calls.md) |
+| Write a note | [notes/create-note](skills/apps/notes/create-note.md) |
+| Travel time to a place | [maps/save-directions](skills/apps/maps/save-directions.md) |
+| Today's weather and forecast | [weather/check-forecast](skills/apps/weather/check-forecast.md) |
+| Post a story from your latest video | [instagram/story-from-latest-video](skills/apps/instagram/story-from-latest-video.md) |
+| Be my DJ: build a playlist and play it | [spotify/be-my-dj](skills/apps/spotify/be-my-dj.md) |
+| Morning briefing: weather, agenda, mail | [workflows/morning-briefing](skills/workflows/morning-briefing.md) |
+| Tell me when someone leaves a place | [workflows/find-my-left-place](skills/workflows/find-my-left-place.md) |
+
 ### App Skills
 
 | Skill | Description |
 |-------|-------------|
 | `skills/apps/appstore/install-app` | Search for an app in the App Store and install it |
-| `skills/apps/calendar/create-event` | Create a new calendar event |
-| `skills/apps/calendar/check-today` | Read today's events using `remember` to extract meeting details |
 | `skills/apps/clock/set-alarm` | Create a new alarm |
 | `skills/apps/clock/set-timer` | Start a countdown timer and verify it's running |
 | `skills/apps/mail/email-triage` | Check inbox for unread email — archive or flag based on content |
 | `skills/apps/mail/batch-archive` | Archive all unread emails in a loop until inbox is empty |
-| `skills/apps/maps/save-directions` | Search for a destination, get directions, extract travel time with `remember` |
 | `skills/apps/photos/share-recent` | Long-press a recent photo and share it via Messages |
 | `skills/apps/settings/check-about` | Extract device model, iOS version, and storage via `remember` |
 | `skills/apps/settings/check-about-fr` | Same as check-about but for French locale (Réglages) |
@@ -172,7 +195,6 @@ Both paths are scanned recursively by `list_skills`.
 | `skills/apps/settings/uninstall-app` | Remove an app via Settings > General > iPhone Storage |
 | `skills/apps/slack/send-message` | Send a DM to a contact |
 | `skills/apps/slack/check-unread` | Read unread notifications with channel names and message previews |
-| `skills/apps/weather/check-forecast` | Extract current conditions and 10-day forecast with `remember` |
 | `skills/apps/weather/add-city` | Add a city to Weather |
 
 ### Testing
@@ -187,10 +209,8 @@ Both paths are scanned recursively by `list_skills`.
 
 | Skill | Description |
 |-------|-------------|
-| `skills/workflows/morning-briefing` | Read weather + calendar, compose and send a morning summary via iMessage |
 | `skills/workflows/commute-eta-notify` | Get ETA from Waze, send it to your boss via Messages |
 | `skills/workflows/standup-autoposter` | Read today's meetings from Calendar, post standup to Slack |
-| `skills/workflows/find-my-left-place` | Check a person's address in Find My, write a message when they leave a place |
 
 Workflows demonstrate **cross-app data extraction** — the AI reads dynamic content from one app and composes it into actions in another. This is something only an AI executor can do.
 
