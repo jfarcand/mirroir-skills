@@ -26,3 +26,17 @@ need not be opened.
 6. Wait for "Distance" to appear
 7. Remember: Read the place's name and address, the drive time and the distance from the place card. If the card shows another place than ${DESTINATION}, say so.
 8. Screenshot: "travel_time"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Maps"
+  - wait_for: "Apple Maps"
+  - tap: "Apple Maps"
+  - type: "${DESTINATION}"
+  - press_key: "return"
+  - wait_for: "Distance"
+  - remember: "Read the place's name and address, the drive time and the distance from the place card. If the card shows another place than ${DESTINATION}, say so."
+  - screenshot: "travel_time"
+```

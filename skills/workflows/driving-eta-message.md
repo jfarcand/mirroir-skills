@@ -41,3 +41,22 @@ with a passenger at the Mac, never by the driver.
 11. Type "${MESSAGE_PREFIX:-J'arrive dans} {time_left}"
 12. Screenshot: "message_ready"
 13. Remember: The message is written, not sent. Show it to the user and send it only after they say yes; never press Return without that yes.
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Waze"
+  - wait_for: "min"
+  - remember: "Read the time left and the distance from the route (e.g. '14 min • 8.4 km'). You will put the time left into the message."
+  - screenshot: "eta_screen"
+  - press_home: true
+  - launch: "Messages"
+  - wait_for: "${RECIPIENT}"
+  - tap: "${RECIPIENT}"
+  - wait_for: "iMessage"
+  - tap: "iMessage"
+  - type: "${MESSAGE_PREFIX:-J'arrive dans} {time_left}"
+  - screenshot: "message_ready"
+  - remember: "The message is written, not sent. Show it to the user and send it only after they say yes; never press Return without that yes."
+```

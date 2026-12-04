@@ -21,3 +21,19 @@ Create a new alarm in the Clock app
 8. Tap "Save"
 9. Verify "${ALARM_LABEL:-Wake Up}" is visible
 10. Screenshot: "alarm_created"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Clock"
+  - wait_for: "Alarm"
+  - tap: "Alarm"
+  - tap: "+"
+  - wait_for: "Save"
+  - tap: "Label"
+  - type: "${ALARM_LABEL:-Wake Up}"
+  - tap: "Save"
+  - assert_visible: "${ALARM_LABEL:-Wake Up}"
+  - screenshot: "alarm_created"
+```

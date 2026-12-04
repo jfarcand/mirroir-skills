@@ -24,3 +24,22 @@ Remove an app via Settings > General > iPhone Storage. More reliable than the ho
 11. Wait for "Delete App" to appear
 12. Tap "Delete App"
 13. Screenshot: "app_deleted"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Settings"
+  - wait_for: "General"
+  - tap: "General"
+  - wait_for: "iPhone Storage"
+  - tap: "iPhone Storage"
+  - wait_for: "iPhone Storage"
+  - scroll_to: "${APP_NAME}"
+  - tap: "${APP_NAME}"
+  - wait_for: "Delete App"
+  - tap: "Delete App"
+  - wait_for: "Delete App"
+  - tap: "Delete App"
+  - screenshot: "app_deleted"
+```

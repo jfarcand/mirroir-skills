@@ -23,3 +23,21 @@ Search for and add a city to the Weather app
 10. Tap "Add"
 11. Verify "${CITY:-Montreal}" is visible
 12. Screenshot: "city_added"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Weather"
+  - wait_for: "Weather"
+  - tap: "list"
+  - wait_for: "Search"
+  - tap: "Search"
+  - type: "${CITY:-Montreal}"
+  - wait_for: "${CITY:-Montreal}"
+  - tap: "${CITY:-Montreal}"
+  - wait_for: "Add"
+  - tap: "Add"
+  - assert_visible: "${CITY:-Montreal}"
+  - screenshot: "city_added"
+```

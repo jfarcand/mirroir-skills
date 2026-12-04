@@ -31,7 +31,6 @@ mirroir-skills/
 │   ├── apps/        # Per-app automation flows
 │   ├── workflows/   # Cross-app sequences
 │   └── testing/     # Test flows
-└── legacy/          # Old YAML skills (deterministic runners)
 ```
 
 ## APP.md — Describe Your App
@@ -93,13 +92,14 @@ Send a direct message to a contact in Slack.
 ```
 
 <details>
-<summary>Legacy YAML format (used by <code>mirroir test</code> and <code>mirroir compile</code>)</summary>
+<summary>Replay block (used by <code>mirroir test</code> and <code>mirroir compile</code>)</summary>
+
+The deterministic runners replay a skill from its `## Replay` block, the same steps as structured YAML:
+
+````markdown
+## Replay
 
 ```yaml
-name: Send Slack Message
-app: Slack
-description: Send a direct message to a contact in Slack
-
 steps:
   - launch: "Slack"
   - wait_for: "Home"
@@ -110,8 +110,9 @@ steps:
   - press_key: "return"
   - screenshot: "message_sent"
 ```
+````
 
-YAML files live in the `legacy/` directory. They are used by the deterministic `mirroir test` and `mirroir compile` CLI tools which require structured step definitions. Use `mirroir migrate` to convert YAML to SKILL.md format.
+A skill without a Replay block runs only through an AI client.
 
 </details>
 
@@ -291,15 +292,13 @@ See `skills/apps/mail/batch-archive.md` for a full example.
 
 ## Migration from YAML
 
-The `mirroir migrate` command converts YAML skills to SKILL.md format:
+The `mirroir migrate` command converts a YAML skill to a SKILL.md with a `## Replay` block:
 
 ```bash
 mirroir migrate apps/settings/check-about.yaml           # single file
 mirroir migrate --dir ../iphone-mirroir-skills/apps       # entire directory
 mirroir migrate --dry-run apps/mail/email-triage.yaml     # preview without writing
 ```
-
-Legacy YAML files live in the `legacy/` directory and remain accessible for the deterministic `mirroir test` and `mirroir compile` CLI tools.
 
 ## Validation
 
@@ -309,7 +308,7 @@ Run the validation script to check all skills for required fields, valid metadat
 python3 scripts/validate-skills.py
 ```
 
-This validates SKILL.md files (in `skills/`) and legacy YAML files (in `legacy/`). APP.md files are patterns, not skills, and are skipped. It runs automatically on push and PR via GitHub Actions.
+This validates SKILL.md files (in `skills/` and `archetypes/`), including each `## Replay` block's steps. APP.md files are patterns, not skills, and are skipped. It runs automatically on push and PR via GitHub Actions.
 
 ## Contributing
 

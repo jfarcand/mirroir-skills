@@ -17,9 +17,10 @@
 # ABOUTME: Checks required fields, step types, variable syntax, metadata formats, and front matter.
 
 """
-Validate all skill files under apps/, testing/, workflows/, and legacy/.
+Validate all skill files under skills/ and archetypes/.
 
-Supports both SKILL.md (.md) files and legacy YAML (.yaml) files.
+A SKILL.md's `## Replay` block, the steps the deterministic runners replay, is
+validated step by step.
 Exit 0 if no errors (warnings are OK), exit 1 if any error found.
 """
 
@@ -34,15 +35,12 @@ import sys
 try:
     import yaml
 
-    def load_yaml(path):
-        with open(path, "r", encoding="utf-8") as fh:
-            return yaml.safe_load(fh)
+    def load_yaml(text):
+        return yaml.safe_load(text)
 
 except ImportError:
-    def load_yaml(path):
-        """Minimal YAML parser using regex — handles the flat structure of skill files."""
-        with open(path, "r", encoding="utf-8") as fh:
-            text = fh.read()
+    def load_yaml(text):
+        """Minimal YAML parser using regex — handles the flat `steps:` list of a Replay block."""
 
         data = {}
         # Extract top-level scalar fields (name, app, description, ios_min, locale)
@@ -99,12 +97,17 @@ VALID_STEP_TYPES = {
     "measure",
     "condition",
     "repeat",
+    "drag",
+    "home",
+    "switch_target",
+    "scene",
+    "verify",
+    "summarize",
 }
 
 VALID_CONDITION_TYPES = {"if_visible", "if_not_visible"}
 VALID_REPEAT_MODES = {"while_visible", "until_visible", "times"}
 
-REQUIRED_YAML_FIELDS = {"name", "app", "description", "steps"}
 REQUIRED_MD_FRONT_MATTER = {"version", "name"}
 OPTIONAL_MD_FRONT_MATTER = {
     "app", "ios_min", "locale", "tags", "description",
@@ -177,7 +180,7 @@ MALFORMED_VARIABLE = re.compile(r"\$\{[^A-Za-z_]|\$\{[^}]*[^A-Za-z0-9_:}./-]")
 # Directories to scan for each file type.
 # ---------------------------------------------------------------------------
 
-# Skill directories: new structure (skills/*) and legacy top-level directories.
+# Skill directories: skills/* and the archetype packs.
 # Files named APP.md are patterns, not skills — skipped by find_md_files.
 MD_SKILL_DIRS = [
     "skills/apps", "skills/testing", "skills/workflows", "skills/ci",
@@ -185,7 +188,6 @@ MD_SKILL_DIRS = [
     # archetype reference docs and game scene skills — previously unvalidated.
     "archetypes",
 ]
-YAML_SKILL_DIRS = ["legacy"]
 
 # ---------------------------------------------------------------------------
 # File discovery.
@@ -210,18 +212,6 @@ def find_md_files(root):
                 if full not in seen:
                     seen.add(full)
                     yield full
-
-
-def find_yaml_files(root):
-    """Walk YAML_SKILL_DIRS and yield paths to .yaml files."""
-    for dirname in YAML_SKILL_DIRS:
-        dirpath = os.path.join(root, dirname)
-        if not os.path.isdir(dirpath):
-            continue
-        for dirpath_walk, _, filenames in os.walk(dirpath):
-            for fname in sorted(filenames):
-                if fname.endswith(".yaml"):
-                    yield os.path.join(dirpath_walk, fname)
 
 
 # ---------------------------------------------------------------------------
@@ -638,6 +628,8 @@ def validate_md_file(filepath, root):
         if opens > closes:
             errors.append(f"  ERROR  {rel}:{line_num}: unclosed '${{' in variable expression")
 
+    errors.extend(validate_replay_block(body, rel))
+
     # Check body has content
     if not body.strip():
         warnings.append(f"  WARN   {rel}: empty body (no steps)")
@@ -796,23 +788,29 @@ def validate_steps(steps, rel, prefix, depth=0):
     return errors, has_assert
 
 
-def validate_yaml_file(filepath, root):
-    """Validate a single YAML skill file. Returns (errors, warnings) lists."""
-    errors = []
-    warnings = []
-    rel = os.path.relpath(filepath, root)
+REPLAY_BLOCK = re.compile(r'^## Replay[ \t]*\n+```ya?ml[ \t]*\n(.*?)^```', re.MULTILINE | re.DOTALL)
 
+
+def validate_replay_block(body, rel):
+    """Validate a SKILL.md's `## Replay` block, when it has one: a fenced yaml
+    block holding a `steps:` list of known step types. Returns the errors."""
+    if "## Replay" not in body:
+        return []
+    match = REPLAY_BLOCK.search(body)
+    if not match:
+        return [f"  ERROR  {rel}: ## Replay must be followed by a fenced yaml block"]
     try:
-        data = load_yaml(filepath)
+        data = load_yaml(match.group(1))
     except Exception as exc:
-        errors.append(f"  ERROR  {rel}: failed to parse YAML: {exc}")
-        return errors, warnings
+        return [f"  ERROR  {rel}: Replay block is not valid YAML: {exc}"]
+    steps = data.get("steps") if isinstance(data, dict) else None
+    if not isinstance(steps, list) or not steps:
+        return [f"  ERROR  {rel}: Replay block needs a non-empty 'steps:' list"]
+    errors, _ = validate_steps(steps, rel, "replay step")
+    return errors
 
-    if data is None:
-        errors.append(f"  ERROR  {rel}: empty or invalid YAML")
-        return errors, warnings
 
-    # --- Required fields ---
+# --- Required fields ---
     for field in REQUIRED_YAML_FIELDS:
         if field not in data or data[field] is None:
             errors.append(f"  ERROR  {rel}: missing required field '{field}'")
@@ -1205,6 +1203,14 @@ Body.
 """),
     ]
     cases.extend(board_selftest_cases())
+    cases.extend([
+        ("Replay block of known steps", True,
+         "---\nversion: 1\nname: R\napp: Clock\ndescription: d\n---\n\n## Steps\n\n1. Launch **Clock**\n\n## Replay\n\n```yaml\nsteps:\n  - launch: \"Clock\"\n  - press_home: true\n```\n"),
+        ("Replay block with an unknown step", False,
+         "---\nversion: 1\nname: R\napp: Clock\ndescription: d\n---\n\n## Steps\n\n1. Launch **Clock**\n\n## Replay\n\n```yaml\nsteps:\n  - teleport: \"Clock\"\n```\n"),
+        ("Replay heading without a yaml block", False, "---\nversion: 1\nname: R\napp: Clock\ndescription: d\n---\n\n## Steps\n\n1. Launch **Clock**\n\n## Replay\n\nlaunch Clock\n"),
+        ("Replay block without steps", False, "---\nversion: 1\nname: R\napp: Clock\ndescription: d\n---\n\n## Steps\n\n1. Launch **Clock**\n\n## Replay\n\n```yaml\nname: x\n```\n"),
+    ])
 
     all_ok = True
     for label, should_pass, content in cases:
@@ -1256,7 +1262,6 @@ def main():
     all_errors = []
     all_warnings = []
     md_count = 0
-    yaml_count = 0
 
     # Validate SKILL.md files
     for filepath in find_md_files(root):
@@ -1265,19 +1270,11 @@ def main():
         all_errors.extend(errs)
         all_warnings.extend(warns)
 
-    # Validate legacy YAML files
-    for filepath in find_yaml_files(root):
-        yaml_count += 1
-        errs, warns = validate_yaml_file(filepath, root)
-        all_errors.extend(errs)
-        all_warnings.extend(warns)
-
-    total = md_count + yaml_count
-    if total == 0:
+    if md_count == 0:
         print("No skill files found.")
         sys.exit(1)
 
-    print(f"Validated {total} skill files ({md_count} SKILL.md, {yaml_count} YAML).\n")
+    print(f"Validated {md_count} skill files.\n")
 
     for w in all_warnings:
         print(w)

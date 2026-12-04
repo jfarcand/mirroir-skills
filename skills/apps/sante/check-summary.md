@@ -18,3 +18,16 @@ Open the Santé (Health) app and read the daily activity summary from the Résum
 5. Remember: Read all summary card values — Activité (calories), Entraînements (duration), Distance, and Pas (steps).
 6. Screenshot: "health_summary"
 7. Verify "Activité" is visible
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Santé"
+  - wait_for: "Résumé"
+  - tap: "Résumé"
+  - wait_for: "Activité"
+  - remember: "Read all summary card values — Activité (calories), Entraînements (duration), Distance, and Pas (steps)."
+  - screenshot: "health_summary"
+  - assert_visible: "Activité"
+```

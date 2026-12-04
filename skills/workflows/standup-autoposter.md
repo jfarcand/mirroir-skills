@@ -31,3 +31,29 @@ Read today's meetings from Calendar, compose a standup update, and post it to a 
 18. Press **Return**
 19. Verify "${MESSAGE_PREFIX:-Standup update:}" is visible
 20. Screenshot: "standup_posted"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Calendar"
+  - wait_for: "Calendar"
+  - tap: "Today"
+  - wait_for: "Today"
+  - remember: "Read all event titles and times from today's calendar view. Format as bullet list."
+  - screenshot: "todays_meetings"
+  - press_home: true
+  - launch: "Slack"
+  - wait_for: "Home"
+  - tap: "Search"
+  - wait_for: "Search"
+  - type: "${STANDUP_CHANNEL:-#standup}"
+  - wait_for: "${STANDUP_CHANNEL:-#standup}"
+  - tap: "${STANDUP_CHANNEL:-#standup}"
+  - wait_for: "Message"
+  - tap: "Message"
+  - type: "${MESSAGE_PREFIX:-Standup update:} {meetings}"
+  - press_key: "return"
+  - assert_visible: "${MESSAGE_PREFIX:-Standup update:}"
+  - screenshot: "standup_posted"
+```

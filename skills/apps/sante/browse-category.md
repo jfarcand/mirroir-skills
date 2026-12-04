@@ -21,3 +21,19 @@ Open the Santé app, navigate to the Rechercher (Browse) tab, and explore a heal
 8. Remember: Read all available heart metrics listed on this screen.
 9. Screenshot: "heart_category"
 10. Verify "Cœur" is visible
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Santé"
+  - wait_for: "Résumé"
+  - tap: "Rechercher"
+  - wait_for: "Catégories"
+  - screenshot: "browse_categories"
+  - tap: "Cœur"
+  - wait_for: "Cœur"
+  - remember: "Read all available heart metrics listed on this screen."
+  - screenshot: "heart_category"
+  - assert_visible: "Cœur"
+```

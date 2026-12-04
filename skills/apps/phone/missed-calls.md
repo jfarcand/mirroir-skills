@@ -22,3 +22,15 @@ without the user's yes.
 4. Remember: Read each missed call: the name or number, the time or day, and whether it was a phone or FaceTime call.
 5. Summarize: The missed calls, newest first.
 6. Remember: To call one back, name the call and wait for the user's yes, then tap that row. Without a yes, tap "All" to restore the list and stop.
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Phone"
+  - wait_for: "Missed"
+  - tap: "Missed"
+  - remember: "Read each missed call: the name or number, the time or day, and whether it was a phone or FaceTime call."
+  - summarize: "The missed calls, newest first."
+  - remember: "To call one back, name the call and wait for the user's yes, then tap that row. Without a yes, tap \"All\" to restore the list and stop."
+```

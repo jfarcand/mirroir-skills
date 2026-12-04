@@ -22,3 +22,20 @@ Send a direct message to a contact in Slack
 9. Press **Return**
 10. Verify "${MESSAGE:-Hey, just checking in!}" is visible
 11. Screenshot: "message_sent"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Slack"
+  - wait_for: "Home"
+  - tap: "Direct Messages"
+  - wait_for: "${RECIPIENT}"
+  - tap: "${RECIPIENT}"
+  - wait_for: "Message"
+  - tap: "Message"
+  - type: "${MESSAGE:-Hey, just checking in!}"
+  - press_key: "return"
+  - assert_visible: "${MESSAGE:-Hey, just checking in!}"
+  - screenshot: "message_sent"
+```

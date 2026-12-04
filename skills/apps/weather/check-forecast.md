@@ -23,3 +23,14 @@ icon is usually on the first Home Screen page.
 3. Remember: Read the location, the current temperature and conditions, and today's high and low.
 4. Remember: Read the next hours from the hourly row, and each day's conditions, chance of precipitation, low and high.
 5. Screenshot: "forecast"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Weather"
+  - wait_for: "H:"
+  - remember: "Read the location, the current temperature and conditions, and today's high and low."
+  - remember: "Read the next hours from the hourly row, and each day's conditions, chance of precipitation, low and high."
+  - screenshot: "forecast"
+```

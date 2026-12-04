@@ -17,3 +17,15 @@ Open Slack, check the Activity feed, and summarize unread notifications. The AI 
 4. Wait for "Activity" to appear
 5. Remember: Read all visible unread notifications — include channel names, sender names, and message previews.
 6. Screenshot: "unread_activity"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Slack"
+  - wait_for: "Home"
+  - tap: "Activity"
+  - wait_for: "Activity"
+  - remember: "Read all visible unread notifications — include channel names, sender names, and message previews."
+  - screenshot: "unread_activity"
+```

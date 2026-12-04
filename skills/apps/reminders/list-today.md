@@ -19,3 +19,14 @@ lists Today, Scheduled, All, Flagged, Urgent and Completed, each with a count.
 3. Tap "${REMINDER_LIST:-Today}"
 4. Remember: Read every reminder shown, with its due time and list. Scroll if the list continues past the screen.
 5. Screenshot: "reminders"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Reminders"
+  - wait_for: "My Lists"
+  - tap: "${REMINDER_LIST:-Today}"
+  - remember: "Read every reminder shown, with its due time and list. Scroll if the list continues past the screen."
+  - screenshot: "reminders"
+```

@@ -24,3 +24,14 @@ The Sharing tab may only offer "Get Started": do not tap it.
 3. Wait for "Activity Ring" to appear
 4. Remember: Read the Move value and goal, today's steps and step distance, the latest session (type, distance, day), the weekly running distance, and the Trends arrows (up or down for each metric).
 5. Summarize: Today in three lines: the Move ring (closed or how much is left), steps and distance, and the latest workout, then one line on the trends.
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Fitness"
+  - tap: "Summary"
+  - wait_for: "Activity Ring"
+  - remember: "Read the Move value and goal, today's steps and step distance, the latest session (type, distance, day), the weekly running distance, and the Trends arrows (up or down for each metric)."
+  - summarize: "Today in three lines: the Move ring (closed or how much is left), steps and distance, and the latest workout, then one line on the trends."
+```

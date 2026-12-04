@@ -1,4 +1,4 @@
-```yaml
+---
 version: 1
 app: atmosphere/ai-console
 archetype: chat-streaming
@@ -6,7 +6,7 @@ runtime: spring-boot-4 | quarkus-3 + atmosphere-ai
 surface: web
 url_root: http://127.0.0.1:${PORT}/atmosphere/console/
 obstacle_mode: auto
-```
+---
 
 # Atmosphere AI Console — App Structure
 

@@ -20,3 +20,18 @@ Navigate to Settings > General > About and extract device information. The AI re
 7. Remember: Read the device model name, iOS version, and available storage capacity.
 8. Verify "Model Name" is visible
 9. Screenshot: "device_info"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Settings"
+  - wait_for: "General"
+  - tap: "General"
+  - wait_for: "About"
+  - tap: "About"
+  - wait_for: "Model Name"
+  - remember: "Read the device model name, iOS version, and available storage capacity."
+  - assert_visible: "Model Name"
+  - screenshot: "device_info"
+```

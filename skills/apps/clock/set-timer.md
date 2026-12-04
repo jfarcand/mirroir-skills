@@ -19,3 +19,17 @@ Start a countdown timer in the Clock app. Navigates to the Timer tab, starts the
 6. Wait for "Pause" to appear
 7. Verify "Pause" is visible
 8. Screenshot: "timer_running"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Clock"
+  - wait_for: "Timer"
+  - tap: "Timer"
+  - wait_for: "Start"
+  - tap: "Start"
+  - wait_for: "Pause"
+  - assert_visible: "Pause"
+  - screenshot: "timer_running"
+```

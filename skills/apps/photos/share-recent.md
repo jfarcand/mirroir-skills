@@ -27,3 +27,25 @@ Open the most recent photo, long-press to access the share menu, and send it via
 14. Tap "${RECIPIENT}"
 15. Tap "Send"
 16. Screenshot: "photo_shared"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Photos"
+  - wait_for: "Library"
+  - tap: "Recents"
+  - wait_for: "Recents"
+  - long_press: "recent_photo"
+  - wait_for: "Share"
+  - tap: "Share"
+  - wait_for: "Messages"
+  - tap: "Messages"
+  - wait_for: "To:"
+  - tap: "To:"
+  - type: "${RECIPIENT}"
+  - wait_for: "${RECIPIENT}"
+  - tap: "${RECIPIENT}"
+  - tap: "Send"
+  - screenshot: "photo_shared"
+```

@@ -25,3 +25,23 @@ Navigate to Settings > General > iPhone Storage and read the list of installed a
 12. swipe: "up"
 13. Remember: Read any remaining app names and sizes. Compile the full list from all pages.
 14. Screenshot: "app_list_page3"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Settings"
+  - wait_for: "General"
+  - tap: "General"
+  - wait_for: "iPhone Storage"
+  - tap: "iPhone Storage"
+  - wait_for: "iPhone Storage"
+  - remember: "Read all visible app names and their storage sizes from the list."
+  - screenshot: "app_list_page1"
+  - swipe: "up"
+  - remember: "Read all visible app names and sizes. Note any new apps not seen on the previous screen."
+  - screenshot: "app_list_page2"
+  - swipe: "up"
+  - remember: "Read any remaining app names and sizes. Compile the full list from all pages."
+  - screenshot: "app_list_page3"
+```

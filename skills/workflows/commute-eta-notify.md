@@ -40,3 +40,35 @@ Get commute ETA from Waze, then send it via iMessage. Demonstrates cross-app dat
 24. Wait for "Distribué" to appear
 25. Verify "Distribué" is visible
 26. Screenshot: "message_sent"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Waze"
+  - wait_for: "Où va-t-on ?"
+  - tap: "Où va-t-on ?"
+  - wait_for: "${DESTINATION:-Travail}"
+  - tap: "${DESTINATION:-Travail}"
+  - wait_for: "Y aller"
+  - tap: "Y aller"
+  - wait_for: "min"
+  - remember: "Read the commute time (e.g. '57 min') and ETA (e.g. '17:08') from the navigation screen. You will insert both into a message."
+  - screenshot: "eta_screen"
+  - press_home: true
+  - launch: "Messages"
+  - wait_for: "Messages"
+  - tap: "New Message"
+  - wait_for: "À :"
+  - tap: "À :"
+  - type: "${RECIPIENT}"
+  - wait_for: "${RECIPIENT}"
+  - tap: "${RECIPIENT}"
+  - wait_for: "iMessage"
+  - tap: "iMessage"
+  - type: "${MESSAGE_PREFIX:-On my way!} {commute_time} to the office (ETA {eta})"
+  - press_key: "return"
+  - wait_for: "Distribué"
+  - assert_visible: "Distribué"
+  - screenshot: "message_sent"
+```

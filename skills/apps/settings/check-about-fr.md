@@ -15,3 +15,16 @@ Navigate through Réglages to Général > Informations and verify device info
 5. Tap "Informations"
 6. Wait for "Nom du modèle" to appear
 7. Screenshot: "about_screen_fr"
+
+## Replay
+
+```yaml
+steps:
+  - launch: "Reglages"
+  - wait_for: "Général"
+  - tap: "Général"
+  - wait_for: "Informations"
+  - tap: "Informations"
+  - wait_for: "Nom du modèle"
+  - screenshot: "about_screen_fr"
+```
